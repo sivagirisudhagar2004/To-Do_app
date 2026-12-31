@@ -22,7 +22,7 @@ for(let i = 0; i < tasks.length; i++){
 }
  
 function addTask() {
-  const text = field.value.trim();    //trim()
+  const text = field.value.trim();  
 
 if (text === "") {
     feedback.textContent = "Please type your first task!";
@@ -56,14 +56,6 @@ if (text === "") {
     message.style.backgroundColor = "";
   },3000)
 }
- 
-/*function removeLast() {
-    tasks.pop();
-    renderTasks();
-
-    document.getElementById("message").innerText =
-        "Successfully removed!";
-}*/
 
 function removeLast() {
     tasks.pop();

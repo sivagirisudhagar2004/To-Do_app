@@ -1,51 +1,485 @@
-*{box-sizing:border-box}
-body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f2f6fb;color:#172a43;font-size:16px}
-header{background:white;border-bottom:1px solid #dbe5f0}
-.bar,main{width:min(94%,965px);margin:auto}
-.bar,.logo,.line,.inputs,.actions,.brand{display:flex;align-items:center;gap:12px}
-.bar,.line,.brand{justify-content:space-between}
-.bar{min-height:70px;font-size:14px;color:#54697f;font-weight:600}
-.logo{font-size:20px;font-weight:750;color:#172a43;letter-spacing:-.7px}
-.logo b{font-size:15px;background:#204bc6;color:white;border-radius:11px;display:grid;place-content:center;width:36px;height:36px}
-main{padding:30px 0 46px}
-h1,h2,p,ul{margin:0}h1{font-size:clamp(31px,5vw,44px);letter-spacing:-1.7px;line-height:1.15}
-h2{font-size:22px;letter-spacing:-.6px}
-.lead{line-height:1.5;color:#506883;margin:9px 0 24px}
-section{background:white;border-radius:20px;border:1px solid #d9e4ef;padding:24px;min-width:0}
-.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:18px}.single{max-width:640px;margin:0 auto}
-button,input,select,.go{font:inherit;border:1px solid #c4d2e4;border-radius:9px;padding:11px 15px;background:white;min-height:43px;color:#172a43;min-width:0}
-button,.go{cursor:pointer;font-weight:650;font-size:14px}
-button.primary,.go{background:#214bc2;color:white;border:1px solid #214bc2}
-button:hover,.go:hover{filter:brightness(.94)}:focus-visible{outline:3px solid #ed9a00;outline-offset:3px}button:disabled{opacity:.65;cursor:default}
-input{flex:1;width:100%}
-small,label{font-weight:600;font-size:13px;color:#4d657e}
-label{display:block;margin:21px 0 7px}
-.tag{display:inline-block;font-size:12px;background:#edf3ff;color:#2849a4;border-radius:7px;padding:6px 10px;font-weight:650}
-ul{list-style:none;padding:0}li{padding:14px 0;line-height:1.45;overflow-wrap:anywhere}
-li+li{border-top:1px solid #e1e9f1}
-#tasks li{display:flex;align-items:center;gap:12px}
-#tasks li::before{content:"";width:8px;height:8px;background:#2c63ed;border-radius:100%;flex-shrink:0}
-#tasks{margin:4px 0 15px}
-#feedback{font-size:14px;color:#a13328;margin:8px 0;min-height:18px}
-#stories{margin-top:8px}#stories li:before{content:"";display:block;width:24px;height:3px;border-radius:3px;background:#02a58e;margin-bottom:8px}
-.sub{font-size:13px;color:#58708c;margin-top:10px;line-height:1.5}
-.weather{padding:24px 28px 20px;background:linear-gradient(115deg,#103568,#205ed2 73%,#3a8af2);color:white;position:relative;overflow:hidden;margin-bottom:18px;border:0}
-.weather .line,.weather .actions{justify-content:flex-start;flex-wrap:wrap}
-.weather .actions{gap:9px;margin-top:14px}
-.weather a{color:inherit}
-.weather select{font-weight:600;font-size:14px}
-.weather label{margin:0;color:#ebf7ff}
-.weather .chip{font-size:12px;font-weight:650;padding:6px 11px;background:#ffffff26;border-radius:50px}
-.temp{font-size:52px;font-weight:740;letter-spacing:-2px;line-height:1.2;margin:14px 0 7px}
-#message{font-size:14px;max-width:56%;min-height:22px}
-.art{position:absolute;width:41%;right:1.4%;bottom:4%;pointer-events:none}
-.weather .sub{color:#f1f7ff;font-size:12px}
-button.outline{background:transparent;color:red;border:1px solid #acc6f3}
-a.go{text-decoration:none;display:inline-flex;align-items:center}
-a.link{color:#1a4bbe}
-.home{margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.home p{margin-top:5px;color:#56708b}
-@media (max-width:760px){.grid{grid-template-columns:1fr}.art{width:36%;top:22%;bottom:auto}.home{align-items:flex-start;flex-direction:column}.bar{font-size:12px}.logo{font-size:17px}.weather,section{padding:18px}.bar,main{width:92%}.weather .actions{gap:8px}.weather .chip{font-size:11px}.temp{font-size:42px}.line{gap:7px}#message{min-height:36px}.weather .line{gap:8px}.actions{flex-wrap:wrap}.logo{gap:8px}}
-@media(max-width:450px){.art{width:35%;top:27%}.weather .line label{position:absolute;width:1px;height:1px;overflow:hidden}.bar span{font-size:11px}.bar{gap:7px}.weather .actions button{padding:9px 12px}.weather select{padding:8px}.inputs{gap:6px}.inputs input{font-size:15px;padding:10px}.line h2{font-size:20px}#message{font-size:13px}.temp{margin-top:20px}}
- 
- 
+/* 1. Global reset */
+* {
+  box-sizing: border-box;
+}
+
+/* 2. Body */
+body {
+  font-family: system-ui, Arial, sans-serif;
+  margin: 0;
+  background: #f2f6fb;
+  color: #172a43;
+  font-size: 16px;
+}
+
+/* 3. Header */
+header {
+  background: white;
+  border-bottom: 1px solid #dbe5f0;
+}
+
+/* 4. Main container */
+.bar,
+main {
+  width: min(94%, 965px);
+  margin: auto;
+}
+
+main {
+  padding: 30px 0 46px;
+}
+
+/* 5. Flex layouts */
+.bar,
+.logo,
+.line,
+.inputs,
+.actions,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bar,
+.line,
+.brand {
+  justify-content: space-between;
+}
+
+.bar {
+  min-height: 70px;
+  font-size: 14px;
+  color: #54697f;
+  font-weight: 600;
+}
+
+/* 6. Logo */
+.logo {
+  font-size: 20px;
+  font-weight: 750;
+  color: #172a43;
+  letter-spacing: -.7px;
+}
+
+.logo b {
+  font-size: 15px;
+  background: #204bc6;
+  color: white;
+  border-radius: 11px;
+  display: grid;
+  place-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+/* 7. Headings and paragraphs */
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(31px, 5vw, 44px);
+  letter-spacing: -1.7px;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 22px;
+  letter-spacing: -.6px;
+}
+
+.lead {
+  line-height: 1.5;
+  color: #506883;
+  margin: 9px 0 24px;
+}
+
+/* 8. Sections and grids */
+section {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #d9e4ef;
+  padding: 24px;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 18px;
+}
+
+.single {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* 9. Buttons and inputs */
+button,
+input,
+select,
+.go {
+  font: inherit;
+  border: 1px solid #c4d2e4;
+  border-radius: 9px;
+  padding: 11px 15px;
+  background: white;
+  min-height: 43px;
+  color: #172a43;
+  min-width: 0;
+}
+
+button,
+.go {
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 14px;
+}
+
+button.primary,
+.go {
+  background: #214bc2;
+  color: white;
+  border: 1px solid #214bc2;
+}
+
+button:hover,
+.go:hover {
+  filter: brightness(.94);
+}
+
+:focus-visible {
+  outline: 3px solid #ed9a00;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+input {
+  flex: 1;
+  width: 100%;
+}
+
+/* 10. Labels and small text */
+small,
+label {
+  font-weight: 600;
+  font-size: 13px;
+  color: #4d657e;
+}
+
+label {
+  display: block;
+  margin: 21px 0 7px;
+}
+
+/* 11. Tags */
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  background: #edf3ff;
+  color: #2849a4;
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-weight: 650;
+}
+
+/* 12. Lists */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  padding: 14px 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+li + li {
+  border-top: 1px solid #e1e9f1;
+}
+
+#tasks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#tasks li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #2c63ed;
+  border-radius: 100%;
+  flex-shrink: 0;
+}
+
+#tasks {
+  margin: 4px 0 15px;
+}
+
+/* 13. Feedback */
+#feedback {
+  font-size: 14px;
+  color: #a13328;
+  margin: 8px 0;
+  min-height: 18px;
+}
+
+#stories {
+  margin-top: 8px;
+}
+
+#stories li:before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 3px;
+  border-radius: 3px;
+  background: #02a58e;
+  margin-bottom: 8px;
+}
+
+/* 14. Subtext */
+.sub {
+  font-size: 13px;
+  color: #58708c;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* 15. Weather card */
+.weather {
+  padding: 24px 28px 20px;
+  background: linear-gradient(
+    115deg,
+    #103568,
+    #205ed2 73%,
+    #3a8af2
+  );
+  color: white;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 0;
+}
+
+.weather .line,
+.weather .actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.weather .actions {
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.weather a {
+  color: inherit;
+}
+
+.weather select {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.weather label {
+  margin: 0;
+  color: #ebf7ff;
+}
+
+.weather .chip {
+  font-size: 12px;
+  font-weight: 650;
+  padding: 6px 11px;
+  background: #ffffff26;
+  border-radius: 50px;
+}
+
+/* 16. Temperature and weather message */
+.temp {
+  font-size: 52px;
+  font-weight: 740;
+  letter-spacing: -2px;
+  line-height: 1.2;
+  margin: 14px 0 7px;
+}
+
+#message {
+  font-size: 14px;
+  max-width: 56%;
+  min-height: 22px;
+}
+
+.art {
+  position: absolute;
+  width: 41%;
+  right: 1.4%;
+  bottom: 4%;
+  pointer-events: none;
+}
+
+.weather .sub {
+  color: #f1f7ff;
+  font-size: 12px;
+}
+
+/* 17. Links and outline buttons */
+button.outline {
+  background: transparent;
+  color: red;
+  border: 1px solid #acc6f3;
+}
+
+a.go {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+a.link {
+  color: #1a4bbe;
+}
+
+/* 18. Home section */
+.home {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.home p {
+  margin-top: 5px;
+  color: #56708b;
+}
+
+/* 19. Tablet and mobile responsive styles */
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .art {
+    width: 36%;
+    top: 22%;
+    bottom: auto;
+  }
+
+  .home {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .bar {
+    font-size: 12px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .weather,
+  section {
+    padding: 18px;
+  }
+
+  .bar,
+  main {
+    width: 92%;
+  }
+
+  .weather .actions {
+    gap: 8px;
+  }
+
+  .weather .chip {
+    font-size: 11px;
+  }
+
+  .temp {
+    font-size: 42px;
+  }
+
+  .line {
+    gap: 7px;
+  }
+
+  #message {
+    min-height: 36px;
+  }
+
+  .weather .line {
+    gap: 8px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    gap: 8px;
+  }
+}
+
+/* 20. Small mobile screens */
+@media (max-width: 450px) {
+  .art {
+    width: 35%;
+    top: 27%;
+  }
+
+  .weather .line label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .bar span {
+    font-size: 11px;
+  }
+
+  .bar {
+    gap: 7px;
+  }
+
+  .weather .actions button {
+    padding: 9px 12px;
+  }
+
+  .weather select {
+    padding: 8px;
+  }
+
+  .inputs {
+    gap: 6px;
+  }
+
+  .inputs input {
+    font-size: 15px;
+    padding: 10px;
+  }
+
+  .line h2 {
+    font-size: 20px;
+  }
+
+  #message {
+    font-size: 13px;
+  }
+
+  .temp {
+    margin-top: 20px;
+  }
+}
