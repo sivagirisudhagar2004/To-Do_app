@@ -9,10 +9,16 @@ const feedback = document.querySelector("#feedback");
 addButton.textContent = "Add Task";
 
 // Load saved tasks or use default tasks
-let tasks = JSON.parse(localStorage.getItem("data")) || [
-    "Open the notes",
-    "Try the example"
-];
+let tasks;
+try {
+    tasks = JSON.parse(localStorage.getItem("data"));
+
+    if (!Array.isArray(tasks)) {
+        tasks = ["Open the notes", "Try the example"];
+    }
+} catch (error) {
+    tasks = ["Open the notes", "Try the example"];
+}
 
 // Display tasks
 function renderTasks() {
