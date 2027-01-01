@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusBoard - To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-100 text-slate-800 flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-indigo-600 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="text-xl font-bold">
+        <span class="bg-white text-indigo-600 px-2 py-1 rounded mr-2">FB</span>
+        FocusBoard
+      </div>
+      <p id="message" role="status" class="text-sm"></p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow flex justify-center items-center px-4 py-12">
+
+    <div class="w-full max-w-xl">
+
+      <h1 class="text-4xl font-bold text-center text-indigo-700 mb-3">
+        To-Do List
+      </h1>
+
+      <p class="text-center text-slate-500 mb-8">
+        Add a task, check the count and remove the last item.
+      </p>
+
+      <!-- Checklist Card -->
+      <section class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-2xl font-semibold">
+            My Checklist
+          </h2>
+
+          <span id="count"
+            class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full text-sm font-semibold">
+            0 tasks
+          </span>
+        </div>
+
+        <label for="entry" class="block font-medium mb-2">
+          What do you need to do?
+        </label>
+
+        <!-- Input and Add Button -->
+        <div class="flex flex-col sm:flex-row gap-3">
+
+          <input
+            id="entry"
+            type="text"
+            placeholder="Read the class notes"
+            maxlength="80"
+            class="flex-1 border border-slate-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+          />
+
+          <button
+            class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-lg transition duration-200"
+            id="add">
+            Add
+          </button>
+
+        </div>
+
+        <p id="feedback" role="status"
+          class="text-sm text-red-500 mt-3"></p>
+
+        <!-- Task List -->
+        <ul id="tasks" class="mt-5 space-y-3"></ul>
+
+        <!-- Remove Button -->
+        <button
+          id="undo"
+          class="mt-5 w-full border border-red-400 text-red-600 hover:bg-red-50 font-semibold py-3 rounded-lg transition duration-200">
+          Remove Last
+        </button>
+
+        <p class="text-center text-sm text-slate-400 mt-5">
+          This checklist resets when you reload.
+        </p>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-800 text-white text-center py-4 text-sm">
+    Organize your tasks and stay productive!
+  </footer>
+
+  <script src="./script.js"></script>
+
+</body>
+</html>
