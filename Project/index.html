@@ -1,31 +1,47 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>To-Do App</title>
-  <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./output.css">
-</head>
-<body>
-<header><div class="bar"><div class="logo"><b>LH</b> LearnHub</div><p id="message" role="status"></p></div></header>
-<main>
-<div class="single"><h1>My first checklist</h1>
-<p class="lead">Add a task, check the count and remove the last item.</p>
-<section>
-  <div class="line"><h2>My checklist</h2><span class="tag" id="count">0 tasks</span></div>
-  <label for="entry">What do you need to do?</label>
-  <div class="inputs">
-    <input id="entry" placeholder="Read the class notes" maxlength="80">
-    <button class="primary" id="add">Add</button>
-  </div>
-  <p id="feedback" role="status"></p>
-  <ul id="tasks"></ul>
-  <button id="undo">Remove last</button>
-  <p class="sub">This checklist resets when you reload.</p>
-</section>
-</div>
-</main>
-<script src="./script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="logo"><b>FB</b>FocusBoard</div>
+        <p id="message" role="status"></p>
+      </div>
+    </header>
+    <main>
+      <div class="single">
+        <h1>To-Do list</h1>
+        <p class="lead">
+          Add a task, check the count and remove the last item.
+        </p>
+        <section>
+          <div class="line">
+            <h2>My checklist</h2>
+            <span class="tag" id="count">0 tasks</span>
+          </div>
+          <label for="entry">What do you need to do?</label>
+          <div class="inputs">
+            <input
+              id="entry"
+              placeholder="Read the class notes"
+              maxlength="80"
+            />
+            <button class="primary" id="add">Add</button>
+          </div>
+          <p id="feedback" role="status"></p>
+          <ul id="tasks"></ul>
+          <button id="undo">Remove last</button>
+          <p class="sub">This checklist resets when you reload.</p>
+        </section>
+      </div>
+    </main>
+    <footer class="sin">Organize your tasks and stay productive!</footer>
+    <script src="./script.js"></script>
+  </body>
 </html>

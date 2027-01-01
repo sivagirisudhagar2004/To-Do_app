@@ -7,8 +7,8 @@
 body {
   font-family: system-ui, Arial, sans-serif;
   margin: 0;
-  background: #f2f6fb;
-  color: #172a43;
+  background: linear-gradient(135deg, #153677, #4e096f);
+  color: black;
   font-size: 16px;
 }
 
@@ -125,7 +125,7 @@ select,
 .go {
   font: inherit;
   border: 1px solid #c4d2e4;
-  border-radius: 9px;
+  border-radius: 10px;
   padding: 11px 15px;
   background: white;
   min-height: 43px;
@@ -226,260 +226,19 @@ li + li {
   margin: 4px 0 15px;
 }
 
-/* 13. Feedback */
-#feedback {
-  font-size: 14px;
-  color: #a13328;
-  margin: 8px 0;
-  min-height: 18px;
-}
-
-#stories {
-  margin-top: 8px;
-}
-
-#stories li:before {
-  content: "";
-  display: block;
-  width: 24px;
-  height: 3px;
-  border-radius: 3px;
-  background: #02a58e;
-  margin-bottom: 8px;
-}
-
-/* 14. Subtext */
+/* 13. Subtext */
 .sub {
   font-size: 13px;
-  color: #58708c;
+  color: black;
   margin-top: 10px;
   line-height: 1.5;
 }
 
-/* 15. Weather card */
-.weather {
-  padding: 24px 28px 20px;
-  background: linear-gradient(
-    115deg,
-    #103568,
-    #205ed2 73%,
-    #3a8af2
-  );
-  color: white;
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 18px;
-  border: 0;
-}
-
-.weather .line,
-.weather .actions {
-  justify-content: flex-start;
-  flex-wrap: wrap;
-}
-
-.weather .actions {
-  gap: 9px;
-  margin-top: 14px;
-}
-
-.weather a {
-  color: inherit;
-}
-
-.weather select {
-  font-weight: 600;
-  font-size: 14px;
-}
-
-.weather label {
-  margin: 0;
-  color: #ebf7ff;
-}
-
-.weather .chip {
-  font-size: 12px;
-  font-weight: 650;
-  padding: 6px 11px;
-  background: #ffffff26;
-  border-radius: 50px;
-}
-
-/* 16. Temperature and weather message */
-.temp {
-  font-size: 52px;
-  font-weight: 740;
-  letter-spacing: -2px;
-  line-height: 1.2;
-  margin: 14px 0 7px;
-}
-
-#message {
-  font-size: 14px;
-  max-width: 56%;
-  min-height: 22px;
-}
-
-.art {
-  position: absolute;
-  width: 41%;
-  right: 1.4%;
-  bottom: 4%;
-  pointer-events: none;
-}
-
-.weather .sub {
-  color: #f1f7ff;
-  font-size: 12px;
-}
-
-/* 17. Links and outline buttons */
-button.outline {
-  background: transparent;
-  color: red;
-  border: 1px solid #acc6f3;
-}
-
-a.go {
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-}
-
-a.link {
-  color: #1a4bbe;
-}
-
-/* 18. Home section */
-.home {
-  margin-bottom: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-}
-
-.home p {
-  margin-top: 5px;
-  color: #56708b;
-}
-
-/* 19. Tablet and mobile responsive styles */
-@media (max-width: 760px) {
-  .grid {
+.sin{
+    display: grid;
     grid-template-columns: 1fr;
-  }
-
-  .art {
-    width: 36%;
-    top: 22%;
-    bottom: auto;
-  }
-
-  .home {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .bar {
-    font-size: 12px;
-  }
-
-  .logo {
-    font-size: 17px;
-  }
-
-  .weather,
-  section {
-    padding: 18px;
-  }
-
-  .bar,
-  main {
-    width: 92%;
-  }
-
-  .weather .actions {
-    gap: 8px;
-  }
-
-  .weather .chip {
-    font-size: 11px;
-  }
-
-  .temp {
-    font-size: 42px;
-  }
-
-  .line {
-    gap: 7px;
-  }
-
-  #message {
-    min-height: 36px;
-  }
-
-  .weather .line {
-    gap: 8px;
-  }
-
-  .actions {
-    flex-wrap: wrap;
-  }
-
-  .logo {
-    gap: 8px;
-  }
-}
-
-/* 20. Small mobile screens */
-@media (max-width: 450px) {
-  .art {
-    width: 35%;
-    top: 27%;
-  }
-
-  .weather .line label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-
-  .bar span {
-    font-size: 11px;
-  }
-
-  .bar {
-    gap: 7px;
-  }
-
-  .weather .actions button {
-    padding: 9px 12px;
-  }
-
-  .weather select {
-    padding: 8px;
-  }
-
-  .inputs {
-    gap: 6px;
-  }
-
-  .inputs input {
-    font-size: 15px;
-    padding: 10px;
-  }
-
-  .line h2 {
-    font-size: 20px;
-  }
-
-  #message {
-    font-size: 13px;
-  }
-
-  .temp {
-    margin-top: 20px;
-  }
+    margin: auto;
+    padding: 30px 0 46px;
+    text-align: center;
+    color: white;
 }
